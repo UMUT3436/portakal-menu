@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f97316">
+<title>Portakal Fast Food — Menü</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Catamaran:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #4a4a4a;
+    --bg-deep: #3d3d3d;
+    --accent: #f97316;
+    --accent-soft: #fdba74;
+    --panel-open: rgba(255,255,255,0.08);
+    --title-bar: rgba(0,0,0,0.8);
+    --muted: #cfc9c3;
+    --dash: rgba(255,255,255,0.22);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Catamaran', sans-serif;
+    background: var(--bg);
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- Üst başlık ---------- */
+  .menu-top {
+    text-align: center;
+    padding: 46px 20px 8px;
+  }
+  .menu-top h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 54px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .menu-top .rest-name {
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 22px auto 26px;
+    max-width: 320px;
+  }
+  .ornament::before, .ornament::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.45);
+  }
+  .ornament span { font-size: 20px; }
+
+  /* ---------- Akordeon ızgarası ---------- */
+  .accordion {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 12px 60px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+  @media (min-width: 768px) {
+    .accordion { grid-template-columns: 1fr 1fr; gap: 14px; }
+  }
+
+  .cat { border-radius: 4px; overflow: hidden; background: var(--bg-deep); }
+  .cat-head {
+    position: relative;
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: block;
+    height: 190px;
+    background-size: cover;
+    background-position: center;
+    font-family: inherit;
+  }
+  .cat-head::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.18);
+    transition: background .3s ease;
+  }
+  .cat-head:hover::after { background: rgba(0,0,0,0.02); }
+  .cat-head .bar {
+    z-index: 1;
+    position: absolute;
+    left: 0; right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--title-bar);
+    color: #fff;
+    padding: 14px 12px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    text-align: center;
+  }
+  .cat-head .bar small {
+    display: block;
+    font-family: 'Catamaran', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--accent-soft);
+    margin-top: 2px;
+    text-transform: none;
+  }
+
+  .cat-body {
+    display: none;
+    background: var(--panel-open);
+    padding: 8px 26px 26px;
+  }
+  .cat.open .cat-body { display: block; }
+
+  .mi { padding-top: 16px; }
+  .mi .line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .mi .name {
+    font-size: 15.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #fff;
+  }
+  .mi .price {
+    font-family: 'Oswald', sans-serif;
+    white-space: nowrap;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--accent-soft);
+  }
+  .mi .price s {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    font-weight: 400;
+    margin-right: 6px;
+  }
+  .mi .desc {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: 3px;
+  }
+  .mi { border-bottom: 1px dashed var(--dash); padding-bottom: 12px; }
+  .mi:last-child { border-bottom: none; padding-bottom: 4px; }
+
+  .no-result {
+    display: none;
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--muted);
+    padding: 40px 0;
+    font-size: 15px;
+  }
+
+  footer {
+    background: #2e2e2e;
+    text-align: center;
+    padding: 30px 20px;
+    color: rgba(255,255,255,0.55);
+    font-size: 13px;
+    line-height: 1.9;
+  }
+  footer .fbrand {
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 16px;
+    color: #fff;
+  }
+  footer .fbrand span { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="menu-top">
+  <h1>Menü</h1>
+  <div class="rest-name">🍊 Portakal Fast Food · 15 Temmuz</div>
+  <div class="ornament"><span>🍊</span></div>
+</div>
+
+<div class="accordion" id="accordion">
+
+  <!-- TOSTLAR -->
+  <div class="cat">
+    <button class="cat-head" style="background: url('https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=60') center/cover no-repeat, #3a2008">
+      <span class="bar">Tostlar<small>28 çeşit</small></span>
+    </button>
+    <div class="cat-body">
+      <div class="mi"><div class="line"><span class="name">Kaşarlı Tost</span><span class="price"><s>120</s>108 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Beyaz Peynirli Tost</span><span class="price"><s>125</s>112,50 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Kepek Beyaz Peynirli Tost</span><span class="price"><s>125</s>112,50 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Karışık Tost</span><span class="price">117 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Çift Kaşarlı Tost</span><span class="price">117 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Yengen</span><span class="price">135 TL</span></div><p class="desc">Sucuk, kaşar, turşu, ketçap, mayonez</p></div>
+      <div class="mi"><div class="line"><span class="name">Kavurmalı Tost</span><span class="price"><s>150</s>135 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Pizza Tost Kaşarlı</span><span class="price">135 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Kavurmalı Kaşarlı Tost</span><span class="price">157,50 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Nutella Çoko Tost</span><span class="price">157,50 TL</span></div><p class="desc">Tost ekmeği, Nutella, muz</p></div>
+      <div class="mi"><div class="line"><span class="name">Simit Pane</span><span class="price">180 TL</span></div><p class="desc">Kaşar, domates, zeytin ezmesi</p></div>
+      <div class="mi"><div class="line"><span class="name">Ayvalık Tost Ekmeğine Kaşarlı Tost</span><span class="price">180 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Ayvalık Tost Ekmeğine Karışık</span><span class="price">225 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Sanayi Tostu</span><span class="price">225 TL</span></div><p class="desc">Kaşar, sucuk, salça, pul biber</p></div>
+      <div class="mi"><div class="line"><span class="name">Vejetaryen Ayvalık Tostu</span><span class="price">225 TL</span></div><p class="desc">Kaşar, patates kızartması, salça, kapya biber, ketçap, mayonez, turşu</p></div>
+      <div class="mi"><div class="line"><span class="name">Ayvalık Tostu</span><span class="price">270 TL</span></div><p class="desc">Kaşar, sucuk, sosis, kapya biber, turşu, patates, ketçap, mayonez</p></div>
+      <div class="mi"><div class="line"><span class="name">Ağır Sanayi Tostu</span><span class="price">270 TL</span></div><p class="desc">Kaşar, sucuk, pastırma, salça, pul biber</p></div>
+      <div class="mi"><div class="line"><span class="name">Ayvalık Ekmeğine Kumru Tost</span><span class="price"><s>300</s>270 TL</span></div><p class="desc">Sosis, salam, sucuk, kaşar, turşu, domates, ketçap, mayonez, salça</p></div>
+      <div class="mi"><div class="line"><span class="name">Bazlama Ekmeğine Kavurmalı Yumurtalı Tost</span><span class="price">337,50 TL</span></div><p class="desc">Dana kavurma, yumurta, kaşar, pul biber, salça</p></div>
+      <div class="mi"><div class="line"><span class="name">Kaşarlı Bazlama</span><span class="price"><s>200</s>180 TL</span></div><p class="desc">Taze bazlama, kaşar, tereyağı</p></div>
+      <div class="mi"><div class="line"><span class="name">Beyaz Peynirli Bazlama Tost</span><span class="price">202,50 TL</span></div><p class="desc">Bazlama, tereyağı, beyaz peynir, domates, kekik</p></div>
+      <div class="mi"><div class="line"><span class="name">Sucuklu Bazlama Tost</span><span class="price"><s>250</s>225 TL</span></div><p class="desc">Bazlama, tereyağı, sucuk</p></div>
+      <div class="mi"><div class="line"><span class="name">İzmir Tulumlu Bazlama Tost</span><span class="price"><s>250</s>247,50 TL</span></div><p class="desc">Bazlama, tereyağı, biber salçası, tulum peyniri, kekik</p></div>
+      <div class="mi"><div class="line"><span class="name">Pizza Bazlama Tost</span><span class="price">270 TL</span></div><p class="desc">Bazlama, tereyağı, pizza sos, kaşar, sucuk, sosis, biberler, mısır</p></div>
+      <div class="mi"><div class="line"><span class="name">Bazlama Ekmeğine Sucuklu Yumurtalı Tost</span><span class="price"><s>300</s>292,50 TL</span></div><p class="desc">Sucuk, yumurta, kaşar, salça, pul biber</p></div>
+      <div class="mi"><div class="line"><span class="name">Şefin Bazlama Tostu</span><span class="price">315 TL</span></div><p class="desc">Bazlama, tereyağı, salça, sucuk, kaşar, biber, mantar</p></div>
+      <div class="mi"><div class="line"><span class="name">Kavurmalı Bazlama Tost</span><span class="price"><s>325</s>315 TL</span></div><p class="desc">Bazlama, tereyağı, dana kavurma</p></div>
+      <div class="mi"><div class="line"><span class="name">Kavurma Kaşarlı Bazlama Tost</span><span class="price">337,50 TL</span></div><p class="desc">Bazlama, tereyağı, dana kavurma, kaşar</p></div>
+    </div>
+  </div>
+
+  <!-- SANDVİÇLER -->
+  <div class="cat">
+    <button class="cat-head" style="background: url('https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=800&q=60') center/cover no-repeat, #38220c">
+      <span class="bar">Sandviçler<small>8 çeşit</small></span>
+    </button>
+    <div class="cat-body">
+      <div class="mi"><div class="line"><span class="name">Sosisli Sandviç</span><span class="price">112,50 TL</span></div><p class="desc">Turşu, ketçap, mayonez</p></div>
+      <div class="mi"><div class="line"><span class="name">Goralı</span><span class="price">135 TL</span></div><p class="desc">Rus salatası, turşu, ketçap</p></div>
+      <div class="mi"><div class="line"><span class="name">Yarım Ekmek Patso</span><span class="price">171 TL</span></div><p class="desc">Patates kızartması, ketçap, mayonez</p></div>
+      <div class="mi"><div class="line"><span class="name">Kaşarlı Sandviç</span><span class="price">202,50 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Kaşarlı Salamlı Sandviç</span><span class="price">225 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Izgara Tavuklu Sandviç</span><span class="price">270 TL</span></div><p class="desc">Tavuk, mevsim yeşillikleri, domates, turşu, şef sosu, mısır</p></div>
+      <div class="mi"><div class="line"><span class="name">Ton Balıklı Sandviç</span><span class="price"><s>300</s>270 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Full Karışık Sandviç</span><span class="price">315 TL</span></div><p class="desc">Krem peynir, marul, salatalık, domates, kaşar, beyaz peynir, salam, jambon, turşu, patates</p></div>
+    </div>
+  </div>
+
+  <!-- MAKARNALAR -->
+  <div class="cat">
+    <button class="cat-head" style="background: url('https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=60') center/cover no-repeat, #401508">
+      <span class="bar">Makarnalar<small>11 çeşit</small></span>
+    </button>
+    <div class="cat-body">
+      <div class="mi"><div class="line"><span class="name">Kremalı Mantarlı Penne</span><span class="price">202,50 TL</span></div><p class="desc">250 gr penne, mantar, kremalı sos</p></div>
+      <div class="mi"><div class="line"><span class="name">Pesto Soslu Penne</span><span class="price">270 TL</span></div><p class="desc">250 gr penne, pesto sos</p></div>
+      <div class="mi"><div class="line"><span class="name">Spaghetti Napoliten</span><span class="price">315 TL</span></div><p class="desc">Spaghetti, napoliten sos</p></div>
+      <div class="mi"><div class="line"><span class="name">Penne Arabiatta</span><span class="price">315 TL</span></div><p class="desc">Penne, arabiatta sos</p></div>
+      <div class="mi"><div class="line"><span class="name">Köri Soslu Tavuklu Penne</span><span class="price">315 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Kremalı Mantarlı Tavuklu Penne</span><span class="price">315 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Sweet Chili Soslu Penne</span><span class="price"><s>350</s>315 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Pesto Soslu Fetucini</span><span class="price">337,50 TL</span></div><p class="desc">250 gr fetucini, pesto sos</p></div>
+      <div class="mi"><div class="line"><span class="name">Spaghetti Alfredo</span><span class="price">337,50 TL</span></div><p class="desc">Tavuk, mantar, özel sos</p></div>
+      <div class="mi"><div class="line"><span class="name">Fetucini Alfredo</span><span class="price">427,50 TL</span></div><p class="desc">Tavuk, mantar, krema sos</p></div>
+      <div class="mi"><div class="line"><span class="name">Misket Köfteli Fetucini</span><span class="price"><s>480</s>432 TL</span></div><p class="desc">5 misket köfte, domates sos</p></div>
+    </div>
+  </div>
+
+  <!-- SOSLU TAVUKLAR -->
+  <div class="cat">
+    <button class="cat-head" style="background: url('https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=800&q=60') center/cover no-repeat, #3c1e07">
+      <span class="bar">Soslu Tavuklar<small>13 çeşit</small></span>
+    </button>
+    <div class="cat-body">
+      <div class="mi"><div class="line"><span class="name">Sosis Tabağı</span><span class="price">315 TL</span></div><p class="desc">4 sosis, patates kızartması, rus salatası</p></div>
+      <div class="mi"><div class="line"><span class="name">Tavuklu Wrap</span><span class="price">360 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Chicken Fingers Dürüm</span><span class="price"><s>400</s>360 TL</span></div><p class="desc">Tavuk, tortilla lavash, yeşillik, domates, patates, özel sos</p></div>
+      <div class="mi"><div class="line"><span class="name">Kombo Tabağı</span><span class="price"><s>450</s>405 TL</span></div><p class="desc">Chicken fingers, kokteyl sosis, sigara böreği, soğan halkası, patates</p></div>
+      <div class="mi"><div class="line"><span class="name">Izgara Tavuk</span><span class="price">427,50 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Köri Soslu Tavuk</span><span class="price">427,50 TL</span></div><p class="desc">Tavuk, kapya biber, mantar, özel sos, penne makarna, patates kızartması</p></div>
+      <div class="mi"><div class="line"><span class="name">Cheddar Soslu Tavuk</span><span class="price">427,50 TL</span></div><p class="desc">Penne makarna, patates kızartması</p></div>
+      <div class="mi"><div class="line"><span class="name">Sweet Chili Soslu Tavuk</span><span class="price">427,50 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Kekik Soslu Tavuk</span><span class="price">427,50 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Soya Soslu Tavuk</span><span class="price"><s>450</s>427,50 TL</span></div><p class="desc">Penne makarna, patates kızartması</p></div>
+      <div class="mi"><div class="line"><span class="name">Barbekü Soslu Tavuk</span><span class="price"><s>450</s>427,50 TL</span></div><p class="desc">Penne makarna, patates kızartması</p></div>
+      <div class="mi"><div class="line"><span class="name">Meksika Soslu Tavuk</span><span class="price"><s>450</s>427,50 TL</span></div><p class="desc">Tavuk, renkli biberler, mantar, meksika sos, penne, mevsim yeşillikleri</p></div>
+      <div class="mi"><div class="line"><span class="name">Fesleğenli Tavuk</span><span class="price">427,50 TL</span></div><p class="desc">200 gr tavuk, mantar, mısır, fesleğen sos, penne, mevsim salata</p></div>
+    </div>
+  </div>
+
+  <!-- SALATALAR -->
+  <div class="cat">
+    <button class="cat-head" style="background: url('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=60') center/cover no-repeat, #1c3311">
+      <span class="bar">Salatalar<small>6 çeşit</small></span>
+    </button>
+    <div class="cat-body">
+      <div class="mi"><div class="line"><span class="name">Mevsim Salata</span><span class="price"><s>300</s>270 TL</span></div><p class="desc">Yeşillik, havuç, mısır, zeytin, limon, nar ekşisi, zeytinyağı</p></div>
+      <div class="mi"><div class="line"><span class="name">Peynirli Salata</span><span class="price">360 TL</span></div><p class="desc">Yeşillik, domates, salatalık, beyaz peynir, zeytin, mısır</p></div>
+      <div class="mi"><div class="line"><span class="name">Ton Balıklı Salata</span><span class="price">405 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Çıtır Tavuk Salata</span><span class="price">427,50 TL</span></div><p class="desc">Yeşillik, havuç, domates, tavuk, mısır, limon, nar ekşisi, zeytinyağı</p></div>
+      <div class="mi"><div class="line"><span class="name">Sezar Salata</span><span class="price"><s>450</s>427,50 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Şefim Salata</span><span class="price"><s>500</s>450 TL</span></div></div>
+    </div>
+  </div>
+
+  <!-- BAŞLANGIÇLAR -->
+  <div class="cat">
+    <button class="cat-head" style="background: url('https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=60') center/cover no-repeat, #46300a">
+      <span class="bar">Başlangıçlar<small>3 çeşit</small></span>
+    </button>
+    <div class="cat-body">
+      <div class="mi"><div class="line"><span class="name">Patates Cips</span><span class="price"><s>150</s>135 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Soğan Halkası (6 Adet)</span><span class="price">112,50 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Sigara Böreği (5 Adet)</span><span class="price">112,50 TL</span></div></div>
+    </div>
+  </div>
+
+  <!-- OMLETLER -->
+  <div class="cat">
+    <button class="cat-head" style="background: url('https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=60') center/cover no-repeat, #4a3608">
+      <span class="bar">Omlet Çeşitleri<small>3 çeşit</small></span>
+    </button>
+    <div class="cat-body">
+      <div class="mi"><div class="line"><span class="name">Peynirli Omlet</span><span class="price"><s>270</s>243 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Kaşarlı Omlet</span><span class="price">243 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Karışık Omlet</span><span class="price"><s>300</s>270 TL</span></div></div>
+    </div>
+  </div>
+
+  <!-- İÇECEKLER -->
+  <div class="cat">
+    <button class="cat-head" style="background: url('https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=800&q=60') center/cover no-repeat, #4d2508">
+      <span class="bar">İçecekler<small>19 çeşit</small></span>
+    </button>
+    <div class="cat-body">
+      <div class="mi"><div class="line"><span class="name">Su (50 cl)</span><span class="price">27 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Sade Soda (20 cl)</span><span class="price"><s>50</s>45 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Capri-Sun Meyve Suyu (200 ml)</span><span class="price">54 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Meyveli Soda (20 cl)</span><span class="price"><s>70</s>63 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Didi Soğuk Çay (250 ml)</span><span class="price">67,50 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Pepsi (250 ml)</span><span class="price">67,50 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Ayran (30 cl)</span><span class="price">72 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Kola Turka (330 ml)</span><span class="price">99 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Ice Tea (33 cl)</span><span class="price"><s>110</s>108 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Coca Cola (33 cl)</span><span class="price">108 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Coca Cola Zero (25 cl)</span><span class="price">108 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Pepsi Kola (330 ml)</span><span class="price">108 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Tropicana Meyve Suyu</span><span class="price">108 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Yedigün Portakal (330 ml)</span><span class="price"><s>110</s>108 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Sprite (330 ml)</span><span class="price"><s>110</s>108 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Fuse Tea Mango (330 ml)</span><span class="price">108 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Ev Yapımı Limonata (330 ml)</span><span class="price">126 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Taze Sıkılmış Portakal Suyu (250 ml)</span><span class="price">135 TL</span></div></div>
+      <div class="mi"><div class="line"><span class="name">Sıkma Portakal Suyu (750 ml)</span><span class="price">337,50 TL</span></div></div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="fbrand">🍊 Portakal <span>Fast Food</span></div>
+  <div>15 Temmuz</div>
+  <div style="font-size:11.5px; opacity:.75">Fiyatlar bilgi amaçlıdır, değişiklik gösterebilir.</div>
+</footer>
+
+<script>
+  // Akordeon: karta tıklayınca aç/kapat (aynı anda tek kart açık)
+  document.querySelectorAll('.cat-head').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.parentElement;
+      const wasOpen = cat.classList.contains('open');
+      document.querySelectorAll('.cat.open').forEach(c => c.classList.remove('open'));
+      if (!wasOpen) {
+        cat.classList.add('open');
+        setTimeout(() => cat.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+      }
+    });
+  });
+
+</script>
+
+</body>
+</html>
